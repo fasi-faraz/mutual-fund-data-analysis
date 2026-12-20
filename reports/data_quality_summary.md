@@ -29,3 +29,29 @@ All 40 unique scheme codes in the Fund Master dataset were found in the NAV Hist
 All 10 datasets were loaded successfully. No duplicate records were detected. The only identified missing values were in the SIP year-over-year growth column and require contextual interpretation.
 
 Overall, the datasets are suitable for proceeding to further analysis, subject to the documented missing-value observation.
+
+## 7. MFAPI Scheme Code Verification
+
+During live NAV data fetching, some scheme codes provided in the assignment returned different fund names from those expected.
+
+| Expected Fund | Provided Code | Actual API Result |
+|---|---:|---|
+| HDFC Top 100 | 125497 | SBI Small Cap Fund |
+| SBI Bluechip | 119551 | Aditya Birla Banking & PSU Debt Fund |
+| ICICI Bluechip | 120503 | Axis ELSS Tax Saver Fund |
+| Nippon Large Cap | 118632 | Nippon India Large Cap Fund |
+| Axis Bluechip | 119092 | HDFC Money Market Fund |
+| Kotak Bluechip | 120841 | Quant Mid Cap Fund |
+
+To obtain the intended large-cap funds, verified alternative scheme codes were used:
+
+- HDFC: 119018
+- SBI: 119598
+- ICICI Prudential: 120586
+- Nippon India: 118632
+- Axis: 120465
+- Kotak: 120152
+
+The API-returned scheme names were checked before saving the NAV data.
+
+**Observation:** Scheme codes should be verified against the API's returned fund metadata rather than relying only on the supplied code list.
