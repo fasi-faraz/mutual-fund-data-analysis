@@ -55,3 +55,16 @@ To obtain the intended large-cap funds, verified alternative scheme codes were u
 The API-returned scheme names were checked before saving the NAV data.
 
 **Observation:** Scheme codes should be verified against the API's returned fund metadata rather than relying only on the supplied code list.
+
+
+## 8. Understanding AMFI Scheme Codes
+
+AMFI scheme codes are numeric identifiers used to identify individual mutual fund schemes in NAV data.
+
+These codes should be treated as unique identifiers. Their digits do not reliably indicate the fund house, category, plan, or option.
+
+To verify a scheme code, we should check the scheme metadata returned by the MFAPI endpoint instead of assuming that the code belongs to a particular fund.
+
+During this project, some scheme codes provided in the assignment returned different fund names. We verified the API metadata and documented the discrepancies before using the matching scheme codes.
+
+**Data handling note:** Always verify the returned scheme name before downloading and storing NAV data.
